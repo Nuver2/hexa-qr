@@ -576,24 +576,63 @@ export function QRGenerator({ exampleToLoad }: QRGeneratorProps) {
         if (format === "png") {
           console.log('Starting PNG download...');
           
-          // For PNG, use the original QR library download method
-          // This ensures reliable PNG generation with basic styling
+          // For PNG, use the QR library's built-in PNG generation with styling
+          // This ensures we get the actual QR code content with all effects
           try {
-            qrCode.download({
+            // Generate a new QR code with current styling for PNG export
+            const pngOptions: any = {
+              type: "svg" as any,
+              data: generateQRText(),
+              dotsOptions: {
+                color: qrStyle.dotsGradient ? undefined : qrStyle.dotsColor,
+                type: qrStyle.dotsType,
+                gradient: qrStyle.dotsGradient
+              },
+              backgroundOptions: {
+                color: qrStyle.backgroundGradient ? undefined : qrStyle.backgroundColor,
+                gradient: qrStyle.backgroundGradient
+              },
+              cornersSquareOptions: {
+                color: qrStyle.cornersSquareColor,
+                type: qrStyle.cornersSquareType
+              },
+              cornersDotOptions: {
+                color: qrStyle.cornersDotColor,
+                type: qrStyle.cornersDotType
+              },
+              qrOptions: {
+                errorCorrectionLevel: "H"
+              }
+            };
+
+            // Add logo if present
+            if (qrStyle.logo) {
+              pngOptions.image = qrStyle.logo.data;
+            }
+
+            const pngQR = new QRCodeStyling(pngOptions);
+
+            // Download the PNG directly from the library
+            pngQR.download({
               name: `hexaqr-${Date.now()}`,
               extension: "png"
             });
-            
+
             toast({
               title: "QR Code Downloaded",
-              description: "Your QR code has been saved as PNG"
+              description: "Your styled QR code has been saved as PNG"
             });
-            
+
           } catch (error) {
-            console.error('PNG download failed:', error);
+            console.error('PNG generation failed:', error);
+            // Fallback to original download
+            qrCode.download({
+              name: `hexaqr-${Date.now()}`,
+              extension: format
+            });
             toast({
-              title: "Download Failed",
-              description: "Failed to download PNG. Please try again."
+              title: "QR Code Downloaded",
+              description: `Your QR code has been saved as ${format.toUpperCase()}`
             });
           }
         } else {
