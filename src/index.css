@@ -396,3 +396,174 @@ html {
     box-shadow: 0 0 0 0 hsl(var(--primary) / 0);
   }
 }
+
+/* Safari-specific fixes for iPhone */
+@supports (-webkit-touch-callout: none) {
+  /* Fix for overlapping UI elements on Safari mobile */
+  .grid {
+    gap: 0.5rem !important;
+  }
+  
+  /* Ensure proper spacing for tabs */
+  [role="tablist"] {
+    gap: 0.25rem !important;
+  }
+  
+  /* Fix label alignment issues */
+  label {
+    display: block !important;
+    margin-bottom: 0.5rem !important;
+    line-height: 1.4 !important;
+  }
+  
+  /* Prevent text clipping */
+  .text-xs, .text-sm {
+    line-height: 1.5 !important;
+    overflow: visible !important;
+  }
+  
+  /* Fix flexbox alignment issues */
+  .flex {
+    align-items: center !important;
+  }
+  
+  /* Ensure proper button sizing */
+  button {
+    min-height: 2.5rem !important;
+    padding: 0.5rem 0.75rem !important;
+  }
+  
+  /* Fix input spacing */
+  input[type="range"] {
+    margin-top: 0.5rem !important;
+    margin-bottom: 0.5rem !important;
+  }
+  
+  /* Improve tab button spacing */
+  [role="tab"] {
+    padding: 0.5rem 0.75rem !important;
+    font-size: 0.75rem !important;
+    min-height: 2.5rem !important;
+  }
+  
+  /* Fix color picker alignment */
+  .color-picker-container {
+    margin-bottom: 1rem !important;
+  }
+  
+  /* Ensure proper grid spacing on mobile */
+  @media (max-width: 640px) {
+    .grid {
+      gap: 1rem !important;
+    }
+    
+    [role="tablist"] {
+      gap: 0.5rem !important;
+    }
+    
+    [role="tab"] {
+      padding: 0.375rem 0.5rem !important;
+      font-size: 0.75rem !important;
+    }
+  }
+}
+
+/* Additional mobile-specific improvements */
+@media (max-width: 768px) {
+  /* Improve touch targets */
+  button, [role="tab"], [role="button"] {
+    min-height: 2.75rem !important;
+    min-width: 2.75rem !important;
+  }
+  
+  /* Better spacing for mobile */
+  .space-y-4 > * + * {
+    margin-top: 1rem !important;
+  }
+  
+  .space-y-6 > * + * {
+    margin-top: 1.5rem !important;
+  }
+  
+  /* Fix tab content spacing */
+  [role="tabpanel"] {
+    margin-top: 1.5rem !important;
+  }
+  
+  /* Improve form element spacing */
+  .space-y-3 > * + * {
+    margin-top: 0.75rem !important;
+  }
+  
+  /* Better button group spacing */
+  .flex.gap-3 {
+    gap: 0.75rem !important;
+  }
+  
+  /* Fix icon sizing on mobile */
+  .w-3.h-3 {
+    width: 0.875rem !important;
+    height: 0.875rem !important;
+  }
+  
+  .w-4.h-4 {
+    width: 1rem !important;
+    height: 1rem !important;
+  }
+}
+
+/* Fix for Safari's flexbox rendering issues */
+@supports (-webkit-touch-callout: none) and (max-width: 768px) {
+  .grid {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)) !important;
+  }
+  
+  /* Ensure proper tab button sizing */
+  [role="tab"] {
+    width: 100% !important;
+    text-align: center !important;
+    justify-content: center !important;
+  }
+  
+  /* Fix for overlapping text */
+  .text-overflow-ellipsis {
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+  }
+}
+
+/* Additional Safari touch handling fixes */
+@supports (-webkit-touch-callout: none) {
+  /* Prevent zoom on input focus */
+  input, select, textarea {
+    font-size: 16px !important;
+    -webkit-appearance: none !important;
+    border-radius: 0 !important;
+  }
+  
+  /* Fix for Safari's button rendering */
+  button {
+    -webkit-appearance: none !important;
+    -webkit-tap-highlight-color: transparent !important;
+  }
+  
+  /* Improve touch scrolling */
+  .overflow-auto, .overflow-scroll {
+    -webkit-overflow-scrolling: touch !important;
+  }
+  
+  /* Fix for Safari's flexbox gap issues */
+  .flex.gap-1 { gap: 0.25rem !important; }
+  .flex.gap-2 { gap: 0.5rem !important; }
+  .flex.gap-3 { gap: 0.75rem !important; }
+  .flex.gap-4 { gap: 1rem !important; }
+  
+  /* Ensure proper spacing for mobile */
+  .space-y-1 > * + * { margin-top: 0.25rem !important; }
+  .space-y-2 > * + * { margin-top: 0.5rem !important; }
+  .space-y-3 > * + * { margin-top: 0.75rem !important; }
+  .space-y-4 > * + * { margin-top: 1rem !important; }
+  .space-y-6 > * + * { margin-top: 1.5rem !important; }
+}
