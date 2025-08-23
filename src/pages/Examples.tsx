@@ -39,6 +39,7 @@ import {
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useToast } from "@/hooks/use-toast";
+import { useEntranceAnimation, useStaggeredAnimation } from "@/hooks/use-entrance-animation";
 
 interface QRExample {
   id: string;
@@ -453,6 +454,14 @@ export default function Examples() {
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [favorites, setFavorites] = useState<string[]>([]);
 
+  // Entrance animations
+  const headerAnimation = useEntranceAnimation({ delay: 50 });
+  const heroAnimation = useEntranceAnimation({ delay: 100 });
+  const categoryAnimation = useEntranceAnimation({ delay: 150 });
+  
+  // Staggered animations for example cards
+  const exampleCards = useStaggeredAnimation(filteredExamples.length, 50, 200);
+
   const filteredExamples = selectedCategory === "All" 
     ? qrExamples 
     : qrExamples.filter(example => example.category === selectedCategory);
@@ -502,7 +511,10 @@ export default function Examples() {
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
-      <div className="border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <div 
+        className="border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60"
+        style={headerAnimation.animationStyles}
+      >
         <div className="container flex h-16 items-center">
           <Button
             variant="ghost"
@@ -522,7 +534,10 @@ export default function Examples() {
 
       {/* Hero Section */}
       <div className="container py-12">
-        <div className="text-center space-y-4 mb-12">
+        <div 
+          className="text-center space-y-4 mb-12"
+          style={heroAnimation.animationStyles}
+        >
           <h2 className="text-3xl md:text-4xl font-bold">
             <span className="text-gradient">Beautiful QR Code Examples</span>
           </h2>
@@ -533,7 +548,10 @@ export default function Examples() {
         </div>
 
         {/* Category Filter */}
-        <div className="flex justify-center mb-8">
+        <div 
+          className="flex justify-center mb-8"
+          style={categoryAnimation.animationStyles}
+        >
           <Tabs value={selectedCategory} onValueChange={setSelectedCategory}>
             <TabsList className="grid w-full grid-cols-7">
               {categories.map((category) => (
@@ -547,8 +565,16 @@ export default function Examples() {
 
         {/* Examples Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {filteredExamples.map((example) => (
-            <Card key={example.id} className="group hover:shadow-glow hover:scale-[1.02] transition-all duration-300">
+          {filteredExamples.map((example, index) => (
+            <Card 
+              key={example.id} 
+              className="group hover:shadow-glow hover:scale-[1.02] transition-all duration-300"
+              style={{
+                opacity: exampleCards[index] ? 1 : 0,
+                transform: exampleCards[index] ? 'translateY(0) scale(1)' : 'translateY(20px) scale(0.95)',
+                transition: `all 600ms cubic-bezier(0.4, 0, 0.2, 1) ${400 + (index * 100)}ms`,
+              }}
+            >
               <CardHeader className="pb-3">
                 <div className="flex items-start justify-between">
                   <div className="flex-1">
@@ -680,7 +706,14 @@ export default function Examples() {
 
         {/* Empty State */}
         {filteredExamples.length === 0 && (
-          <div className="text-center py-12">
+          <div 
+            className="text-center py-12"
+            style={{
+              opacity: categoryAnimation.isVisible ? 1 : 0,
+              transform: categoryAnimation.isVisible ? 'translateY(0) scale(1)' : 'translateY(20px) scale(0.95)',
+              transition: `all 600ms cubic-bezier(0.4, 0, 0.2, 1) 500ms`,
+            }}
+          >
             <QrCode className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
             <h3 className="text-lg font-medium mb-2">No examples found</h3>
             <p className="text-muted-foreground">Try selecting a different category</p>
