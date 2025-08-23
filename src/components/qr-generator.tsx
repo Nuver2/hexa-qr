@@ -890,7 +890,7 @@ export function QRGenerator({ exampleToLoad }: QRGeneratorProps) {
             }}>
               <div className="space-y-3">
                 {/* Basic QR Types - Always Visible */}
-                <TabsList className="grid w-full grid-cols-4">
+                <TabsList className="grid w-full grid-cols-3 lg:grid-cols-4">
                   <TabsTrigger value="url" className="flex items-center gap-2 hover-glow transition-all duration-300 data-[state=active]:shadow-glow">
                     <Globe className="w-4 h-4" />
                     URL
@@ -908,7 +908,7 @@ export function QRGenerator({ exampleToLoad }: QRGeneratorProps) {
                     vCard
                   </TabsTrigger>
                 </TabsList>
-                <TabsList className="grid w-full grid-cols-4">
+                <TabsList className="grid w-full grid-cols-3 lg:grid-cols-4">
                   <TabsTrigger value="email" className="flex items-center gap-2 hover-glow transition-all duration-300 data-[state=active]:shadow-glow">
                     <Mail className="w-4 h-4" />
                     Email
