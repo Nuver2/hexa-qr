@@ -890,7 +890,7 @@ export function QRGenerator({ exampleToLoad }: QRGeneratorProps) {
             }}>
               <div className="space-y-3">
                 {/* Basic QR Types - Always Visible */}
-                <TabsList className="grid w-full grid-cols-3 lg:grid-cols-4">
+                <TabsList className="grid w-full grid-cols-3">
                   <TabsTrigger value="url" className="flex items-center gap-2 hover-glow transition-all duration-300 data-[state=active]:shadow-glow">
                     <Globe className="w-4 h-4" />
                     URL
@@ -903,12 +903,12 @@ export function QRGenerator({ exampleToLoad }: QRGeneratorProps) {
                     <Wifi className="w-4 h-4" />
                     Wi-Fi
                   </TabsTrigger>
+                </TabsList>
+                <TabsList className="grid w-full grid-cols-3">
                   <TabsTrigger value="vcard" className="flex items-center gap-2 hover-glow transition-all duration-300 data-[state=active]:shadow-glow">
                     <User className="w-4 h-4" />
                     vCard
                   </TabsTrigger>
-                </TabsList>
-                <TabsList className="grid w-full grid-cols-3 lg:grid-cols-4">
                   <TabsTrigger value="email" className="flex items-center gap-2 hover-glow transition-all duration-300 data-[state=active]:shadow-glow">
                     <Mail className="w-4 h-4" />
                     Email
@@ -917,6 +917,8 @@ export function QRGenerator({ exampleToLoad }: QRGeneratorProps) {
                     <MessageCircle className="w-4 h-4" />
                     SMS
                   </TabsTrigger>
+                </TabsList>
+                <TabsList className="grid w-full grid-cols-2">
                   <TabsTrigger value="tel" className="flex items-center gap-2 hover-glow transition-all duration-300 data-[state=active]:shadow-glow">
                     <Phone className="w-4 h-4" />
                     Phone
@@ -2060,13 +2062,20 @@ export function QRGenerator({ exampleToLoad }: QRGeneratorProps) {
             </h3>
             
             <Tabs value={activeTab} onValueChange={setActiveTab}>
-              <TabsList className="grid w-full grid-cols-5">
-                <TabsTrigger value="basic">Basic</TabsTrigger>
-                <TabsTrigger value="gradients">Gradients</TabsTrigger>
-                <TabsTrigger value="logo">Logo</TabsTrigger>
-                <TabsTrigger value="effects">Effects</TabsTrigger>
-                <TabsTrigger value="templates">Templates</TabsTrigger>
-              </TabsList>
+              <div className="space-y-3">
+                {/* First Row: Basic, Gradients, Logo */}
+                <TabsList className="grid w-full grid-cols-3">
+                  <TabsTrigger value="basic">Basic</TabsTrigger>
+                  <TabsTrigger value="gradients">Gradients</TabsTrigger>
+                  <TabsTrigger value="logo">Logo</TabsTrigger>
+                </TabsList>
+                
+                {/* Second Row: Effects, Templates */}
+                <TabsList className="grid w-full grid-cols-2">
+                  <TabsTrigger value="effects">Effects</TabsTrigger>
+                  <TabsTrigger value="templates">Templates</TabsTrigger>
+                </TabsList>
+              </div>
 
               <TabsContent value="basic" className="space-y-6 mt-6">
                 <div className="grid grid-cols-2 gap-4">

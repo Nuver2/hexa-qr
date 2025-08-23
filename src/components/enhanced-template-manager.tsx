@@ -352,27 +352,31 @@ export const EnhancedTemplateManager: React.FC<EnhancedTemplateManagerProps> = (
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div className="space-y-6">
         <div>
           <h3 className="text-lg font-semibold text-foreground">Templates & Presets</h3>
           <p className="text-sm text-muted-foreground">Browse industry presets or manage your saved templates</p>
         </div>
-        <div className="flex items-center gap-2">
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => setViewMode(viewMode === 'grid' ? 'list' : 'grid')}
-          >
-            {viewMode === 'grid' ? <List className="w-4 h-4" /> : <Grid3x3 className="w-4 h-4" />}
+        
+        {/* Button Row */}
+        <div className="border-t border-border/20 pt-4">
+          <div className="flex items-center gap-3">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setViewMode(viewMode === 'grid' ? 'list' : 'grid')}
+            >
+              {viewMode === 'grid' ? <List className="w-4 h-4" /> : <Grid3x3 className="w-4 h-4" />}
+            </Button>
+            <Button
+              onClick={() => setShowSaveDialog(true)}
+              size="sm"
+              className="flex items-center gap-2"
+            >
+              <Save className="w-4 h-4" />
+              Save Current
           </Button>
-          <Button
-            onClick={() => setShowSaveDialog(true)}
-            size="sm"
-            className="flex items-center gap-2"
-          >
-            <Save className="w-4 h-4" />
-            Save Current
-          </Button>
+          </div>
         </div>
       </div>
 
