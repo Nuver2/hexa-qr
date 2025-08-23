@@ -2064,14 +2064,14 @@ export function QRGenerator({ exampleToLoad }: QRGeneratorProps) {
             <Tabs value={activeTab} onValueChange={setActiveTab}>
               <div className="space-y-3">
                 {/* First Row: Basic, Gradients, Logo */}
-                <TabsList className="grid w-full grid-cols-3">
+                <TabsList className="grid w-full grid-cols-3 max-w-xs mx-auto">
                   <TabsTrigger value="basic">Basic</TabsTrigger>
                   <TabsTrigger value="gradients">Gradients</TabsTrigger>
                   <TabsTrigger value="logo">Logo</TabsTrigger>
                 </TabsList>
                 
                 {/* Second Row: Effects, Templates */}
-                <TabsList className="grid w-full grid-cols-2">
+                <TabsList className="grid w-full grid-cols-2 max-w-xs mx-auto">
                   <TabsTrigger value="effects">Effects</TabsTrigger>
                   <TabsTrigger value="templates">Templates</TabsTrigger>
                 </TabsList>
