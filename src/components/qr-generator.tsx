@@ -794,30 +794,30 @@ export function QRGenerator({ exampleToLoad }: QRGeneratorProps) {
   };
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 max-w-7xl mx-auto px-4 sm:px-6">
+    <div className="grid lg:grid-cols-2 gap-8 max-w-7xl mx-auto">
       {/* QR Code Preview */}
-      <Card className="lg:sticky lg:top-8 h-fit order-2 lg:order-1">
-        <CardContent className="p-4 sm:p-6 lg:p-8">
-          <div className="text-center space-y-4 sm:space-y-6">
-            <h3 className="text-lg sm:text-xl font-semibold">Live Preview</h3>
-            <div className="bg-muted/30 rounded-xl p-4 sm:p-6 lg:p-8 inline-block">
+      <Card className="lg:sticky lg:top-8 h-fit">
+        <CardContent className="p-8">
+          <div className="text-center space-y-6">
+            <h3 className="text-xl font-semibold">Live Preview</h3>
+            <div className="bg-muted/30 rounded-xl p-8 inline-block">
               <div ref={ref} className="flex justify-center" />
             </div>
-            <div className="flex gap-2 sm:gap-3 justify-center flex-wrap">
-              <Button onClick={() => { downloadQR("png"); addToHistory(); }} variant="gradient" size="sm" className="text-xs sm:text-sm">
-                <Download className="w-3 h-3 sm:w-4 sm:h-4" />
+            <div className="flex gap-3 justify-center flex-wrap">
+              <Button onClick={() => { downloadQR("png"); addToHistory(); }} variant="gradient" size="sm">
+                <Download className="w-4 h-4" />
                 PNG
               </Button>
-              <Button onClick={() => { downloadQR("svg"); addToHistory(); }} variant="outline" size="sm" className="hover-glow transition-all duration-300 text-xs sm:text-sm">
-                <Download className="w-3 h-3 sm:w-4 sm:h-4" />
+              <Button onClick={() => { downloadQR("svg"); addToHistory(); }} variant="outline" size="sm" className="hover-glow transition-all duration-300">
+                <Download className="w-4 h-4" />
                 SVG
               </Button>
-              <Button onClick={() => navigator.clipboard.writeText(generateQRText())} variant="outline" size="sm" className="hover-glow transition-all duration-300 text-xs sm:text-sm">
-                <Copy className="w-3 h-3 sm:w-4 sm:h-4" />
+              <Button onClick={() => navigator.clipboard.writeText(generateQRText())} variant="outline" size="sm" className="hover-glow transition-all duration-300">
+                <Copy className="w-4 h-4" />
                 Copy Data
               </Button>
-              <Button onClick={resetToDefault} variant="outline" size="sm" className="hover-glow transition-all duration-300 text-xs sm:text-sm">
-                <RotateCcw className="w-3 h-3 sm:w-4 sm:h-4" />
+              <Button onClick={resetToDefault} variant="outline" size="sm" className="hover-glow transition-all duration-300">
+                <RotateCcw className="w-4 h-4" />
                 Reset
               </Button>
             </div>
@@ -826,9 +826,9 @@ export function QRGenerator({ exampleToLoad }: QRGeneratorProps) {
       </Card>
 
       {/* Controls */}
-      <div className="space-y-4 sm:space-y-6 order-1 lg:order-2">
+      <div className="space-y-6">
         <Card>
-          <CardContent className="p-4 sm:p-6">
+          <CardContent className="p-6">
             <Tabs value={qrData.type} onValueChange={(value) => {
               console.log('QR Type button clicked:', value);
               const newType = value as QRData['type'];
@@ -888,178 +888,149 @@ export function QRGenerator({ exampleToLoad }: QRGeneratorProps) {
                 return newData;
               });
             }}>
-              <div className="space-y-4 sm:space-y-3">
+              <div className="space-y-3">
                 {/* Basic QR Types - Always Visible */}
-                <TabsList className="grid w-full grid-cols-3 gap-1 sm:gap-2">
-                  <TabsTrigger value="url" className="flex items-center gap-1 sm:gap-2 hover-glow transition-all duration-300 data-[state=active]:shadow-glow text-xs sm:text-sm px-2 sm:px-3 py-2">
-                    <Globe className="w-3 h-3 sm:w-4 sm:h-4" />
-                    <span className="hidden sm:inline">URL</span>
-                    <span className="sm:hidden">URL</span>
+                <TabsList className="grid w-full grid-cols-3">
+                  <TabsTrigger value="url" className="flex items-center gap-2 hover-glow transition-all duration-300 data-[state=active]:shadow-glow">
+                    <Globe className="w-4 h-4" />
+                    URL
                   </TabsTrigger>
-                  <TabsTrigger value="text" className="flex items-center gap-1 sm:gap-2 hover-glow transition-all duration-300 data-[state=active]:shadow-glow text-xs sm:text-sm px-2 sm:px-3 py-2">
-                    <QrCode className="w-3 h-3 sm:w-4 sm:h-4" />
-                    <span className="hidden sm:inline">Text</span>
-                    <span className="sm:hidden">Text</span>
+                  <TabsTrigger value="text" className="flex items-center gap-2 hover-glow transition-all duration-300 data-[state=active]:shadow-glow">
+                    <QrCode className="w-4 h-4" />
+                    Text
                   </TabsTrigger>
-                  <TabsTrigger value="wifi" className="flex items-center gap-1 sm:gap-2 hover-glow transition-all duration-300 data-[state=active]:shadow-glow text-xs sm:text-sm px-2 sm:px-3 py-2">
-                    <Wifi className="w-3 h-3 sm:w-4 sm:h-4" />
-                    <span className="hidden sm:inline">Wi-Fi</span>
-                    <span className="sm:hidden">WiFi</span>
+                  <TabsTrigger value="wifi" className="flex items-center gap-2 hover-glow transition-all duration-300 data-[state=active]:shadow-glow">
+                    <Wifi className="w-4 h-4" />
+                    Wi-Fi
                   </TabsTrigger>
                 </TabsList>
-                <TabsList className="grid w-full grid-cols-3 gap-1 sm:gap-2">
-                  <TabsTrigger value="vcard" className="flex items-center gap-1 sm:gap-2 hover-glow transition-all duration-300 data-[state=active]:shadow-glow text-xs sm:text-sm px-2 sm:px-3 py-2">
-                    <User className="w-3 h-3 sm:w-4 sm:h-4" />
-                    <span className="hidden sm:inline">vCard</span>
-                    <span className="sm:hidden">Card</span>
+                <TabsList className="grid w-full grid-cols-3">
+                  <TabsTrigger value="vcard" className="flex items-center gap-2 hover-glow transition-all duration-300 data-[state=active]:shadow-glow">
+                    <User className="w-4 h-4" />
+                    vCard
                   </TabsTrigger>
-                  <TabsTrigger value="email" className="flex items-center gap-1 sm:gap-2 hover-glow transition-all duration-300 data-[state=active]:shadow-glow text-xs sm:text-sm px-2 sm:px-3 py-2">
-                    <Mail className="w-3 h-3 sm:w-4 sm:h-4" />
-                    <span className="hidden sm:inline">Email</span>
-                    <span className="sm:hidden">Mail</span>
+                  <TabsTrigger value="email" className="flex items-center gap-2 hover-glow transition-all duration-300 data-[state=active]:shadow-glow">
+                    <Mail className="w-4 h-4" />
+                    Email
                   </TabsTrigger>
-                  <TabsTrigger value="sms" className="flex items-center gap-1 sm:gap-2 hover-glow transition-all duration-300 data-[state=active]:shadow-glow text-xs sm:text-sm px-2 sm:px-3 py-2">
-                    <MessageCircle className="w-3 h-3 sm:w-4 sm:h-4" />
-                    <span className="hidden sm:inline">SMS</span>
-                    <span className="sm:hidden">SMS</span>
+                  <TabsTrigger value="sms" className="flex items-center gap-2 hover-glow transition-all duration-300 data-[state=active]:shadow-glow">
+                    <MessageCircle className="w-4 h-4" />
+                    SMS
                   </TabsTrigger>
                 </TabsList>
-                <TabsList className="grid w-full grid-cols-2 gap-1 sm:gap-2">
-                  <TabsTrigger value="tel" className="flex items-center gap-1 sm:gap-2 hover-glow transition-all duration-300 data-[state=active]:shadow-glow text-xs sm:text-sm px-2 sm:px-3 py-2">
-                    <Phone className="w-3 h-3 sm:w-4 sm:h-4" />
-                    <span className="hidden sm:inline">Phone</span>
-                    <span className="sm:hidden">Call</span>
+                <TabsList className="grid w-full grid-cols-2">
+                  <TabsTrigger value="tel" className="flex items-center gap-2 hover-glow transition-all duration-300 data-[state=active]:shadow-glow">
+                    <Phone className="w-4 h-4" />
+                    Phone
                   </TabsTrigger>
-                  <TabsTrigger value="geo" className="flex items-center gap-1 sm:gap-2 hover-glow transition-all duration-300 data-[state=active]:shadow-glow text-xs sm:text-sm px-2 sm:px-3 py-2">
-                    <MapPin className="w-3 h-3 sm:w-4 sm:h-4" />
-                    <span className="hidden sm:inline">Location</span>
-                    <span className="sm:hidden">Map</span>
+                  <TabsTrigger value="geo" className="flex items-center gap-2 hover-glow transition-all duration-300 data-[state=active]:shadow-glow">
+                    <MapPin className="w-4 h-4" />
+                    Location
                   </TabsTrigger>
                 </TabsList>
 
                 {/* More Options - Collapsible */}
                 <Collapsible open={showMoreTypes} onOpenChange={setShowMoreTypes}>
                   <CollapsibleTrigger asChild>
-                    <Button variant="outline" className="w-full justify-between text-xs sm:text-sm">
-                      <span className="hidden sm:inline">More QR Types</span>
-                      <span className="sm:hidden">More Types</span>
-                      <ChevronDown className={`w-3 h-3 sm:w-4 sm:h-4 transition-transform duration-200 ${showMoreTypes ? 'rotate-180' : ''}`} />
+                    <Button variant="outline" className="w-full justify-between">
+                      More QR Types
+                      <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${showMoreTypes ? 'rotate-180' : ''}`} />
                     </Button>
                   </CollapsibleTrigger>
-                  <CollapsibleContent className="space-y-4 sm:space-y-3 mt-4 sm:mt-3">
-                    <TabsList className="grid w-full grid-cols-3 gap-1 sm:gap-2">
-                      <TabsTrigger value="event" className="flex items-center gap-1 sm:gap-2 hover-glow transition-all duration-300 data-[state=active]:shadow-glow text-xs sm:text-sm px-2 sm:px-3 py-2">
-                        <Calendar className="w-3 h-3 sm:w-4 sm:h-4" />
-                        <span className="hidden sm:inline">Event</span>
-                        <span className="sm:hidden">Event</span>
+                  <CollapsibleContent className="space-y-3 mt-3">
+                    <TabsList className="grid w-full grid-cols-3">
+                      <TabsTrigger value="event" className="flex items-center gap-2 hover-glow transition-all duration-300 data-[state=active]:shadow-glow">
+                        <Calendar className="w-4 h-4" />
+                        Event
                       </TabsTrigger>
-                      <TabsTrigger value="instagram" className="flex items-center gap-1 sm:gap-2 hover-glow transition-all duration-300 data-[state=active]:shadow-glow hover:text-purple-400 text-xs sm:text-sm px-2 sm:px-3 py-2">
-                        <Instagram className="w-3 h-3 sm:w-4 sm:h-4" />
-                        <span className="hidden sm:inline">Instagram</span>
-                        <span className="sm:hidden">IG</span>
+                      <TabsTrigger value="instagram" className="flex items-center gap-2 hover-glow transition-all duration-300 data-[state=active]:shadow-glow hover:text-purple-400">
+                        <Instagram className="w-4 h-4" />
+                        Instagram
                       </TabsTrigger>
-                      <TabsTrigger value="telegram" className="flex items-center gap-1 sm:gap-2 hover-glow transition-all duration-300 data-[state=active]:shadow-glow hover:text-blue-400 text-xs sm:text-sm px-2 sm:px-3 py-2">
-                        <Send className="w-3 h-3 sm:w-4 sm:h-4" />
-                        <span className="hidden sm:inline">Telegram</span>
-                        <span className="sm:hidden">TG</span>
+                      <TabsTrigger value="telegram" className="flex items-center gap-2 hover-glow transition-all duration-300 data-[state=active]:shadow-glow hover:text-blue-400">
+                        <Send className="w-4 h-4" />
+                        Telegram
                       </TabsTrigger>
                     </TabsList>
-                    <TabsList className="grid w-full grid-cols-3 gap-1 sm:gap-2">
-                      <TabsTrigger value="whatsapp" className="flex items-center gap-1 sm:gap-2 hover-glow transition-all duration-300 data-[state=active]:shadow-glow hover:text-green-400 text-xs sm:text-sm px-2 sm:px-3 py-2">
-                        <MessageCircle className="w-3 h-3 sm:w-4 sm:h-4" />
-                        <span className="hidden sm:inline">WhatsApp</span>
-                        <span className="sm:hidden">WA</span>
+                    <TabsList className="grid w-full grid-cols-3">
+                      <TabsTrigger value="whatsapp" className="flex items-center gap-2 hover-glow transition-all duration-300 data-[state=active]:shadow-glow hover:text-green-400">
+                        <MessageCircle className="w-4 h-4" />
+                        WhatsApp
                       </TabsTrigger>
-                      <TabsTrigger value="bitcoin" className="flex items-center gap-1 sm:gap-2 hover-glow transition-all duration-300 data-[state=active]:shadow-glow hover:text-yellow-400 text-xs sm:text-sm px-2 sm:px-3 py-2">
-                        <Bitcoin className="w-3 h-3 sm:w-4 sm:h-4" />
-                        <span className="hidden sm:inline">Bitcoin</span>
-                        <span className="sm:hidden">BTC</span>
+                      <TabsTrigger value="bitcoin" className="flex items-center gap-2 hover-glow transition-all duration-300 data-[state=active]:shadow-glow hover:text-yellow-400">
+                        <Bitcoin className="w-4 h-4" />
+                        Bitcoin
                       </TabsTrigger>
-                      <TabsTrigger value="youtube" className="flex items-center gap-1 sm:gap-2 hover-glow transition-all duration-300 data-[state=active]:shadow-glow hover:text-red-400 text-xs sm:text-sm px-2 sm:px-3 py-2">
-                        <Youtube className="w-3 h-3 sm:w-4 sm:h-4" />
-                        <span className="hidden sm:inline">YouTube</span>
-                        <span className="sm:hidden">YT</span>
+                      <TabsTrigger value="youtube" className="flex items-center gap-2 hover-glow transition-all duration-300 data-[state=active]:shadow-glow hover:text-red-400">
+                        <Youtube className="w-4 h-4" />
+                        YouTube
                       </TabsTrigger>
                     </TabsList>
-                    <TabsList className="grid w-full grid-cols-3 gap-1 sm:gap-2">
-                      <TabsTrigger value="spotify" className="flex items-center gap-1 sm:gap-2 hover-glow transition-all duration-300 data-[state=active]:shadow-glow hover:text-green-400 text-xs sm:text-sm px-2 sm:px-3 py-2">
-                        <Music className="w-3 h-3 sm:w-4 sm:h-4" />
-                        <span className="hidden sm:inline">Spotify</span>
-                        <span className="sm:hidden">Music</span>
+                    <TabsList className="grid w-full grid-cols-3">
+                      <TabsTrigger value="spotify" className="flex items-center gap-2 hover-glow transition-all duration-300 data-[state=active]:shadow-glow hover:text-green-400">
+                        <Music className="w-4 h-4" />
+                        Spotify
                       </TabsTrigger>
-                      <TabsTrigger value="linkedin" className="flex items-center gap-1 sm:gap-2 hover-glow transition-all duration-300 data-[state=active]:shadow-glow hover:text-blue-400 text-xs sm:text-sm px-2 sm:px-3 py-2">
-                        <Linkedin className="w-3 h-3 sm:w-4 sm:h-4" />
-                        <span className="hidden sm:inline">LinkedIn</span>
-                        <span className="sm:hidden">LI</span>
+                      <TabsTrigger value="linkedin" className="flex items-center gap-2 hover-glow transition-all duration-300 data-[state=active]:shadow-glow hover:text-blue-400">
+                        <Linkedin className="w-4 h-4" />
+                        LinkedIn
                       </TabsTrigger>
-                      <TabsTrigger value="twitter" className="flex items-center gap-1 sm:gap-2 hover-glow transition-all duration-300 data-[state=active]:shadow-glow hover:text-blue-400 text-xs sm:text-sm px-2 sm:px-3 py-2">
-                        <Twitter className="w-3 h-3 sm:w-4 sm:h-4" />
-                        <span className="hidden sm:inline">Twitter</span>
-                        <span className="sm:hidden">X</span>
+                      <TabsTrigger value="twitter" className="flex items-center gap-2 hover-glow transition-all duration-300 data-[state=active]:shadow-glow hover:text-blue-400">
+                        <Twitter className="w-4 h-4" />
+                        Twitter
                       </TabsTrigger>
                     </TabsList>
-                    <TabsList className="grid w-full grid-cols-3 gap-1 sm:gap-2">
-                      <TabsTrigger value="facebook" className="flex items-center gap-1 sm:gap-2 hover-glow transition-all duration-300 data-[state=active]:shadow-glow hover:text-blue-400 text-xs sm:text-sm px-2 sm:px-3 py-2">
-                        <Facebook className="w-3 h-3 sm:w-4 sm:h-4" />
-                        <span className="hidden sm:inline">Facebook</span>
-                        <span className="sm:hidden">FB</span>
+                    <TabsList className="grid w-full grid-cols-3">
+                      <TabsTrigger value="facebook" className="flex items-center gap-2 hover-glow transition-all duration-300 data-[state=active]:shadow-glow hover:text-blue-400">
+                        <Facebook className="w-4 h-4" />
+                        Facebook
                       </TabsTrigger>
-                      <TabsTrigger value="zoom" className="flex items-center gap-1 sm:gap-2 hover-glow transition-all duration-300 data-[state=active]:shadow-glow hover:text-blue-400 text-xs sm:text-sm px-2 sm:px-3 py-2">
-                        <Video className="w-3 h-3 sm:w-4 sm:h-4" />
-                        <span className="hidden sm:inline">Zoom</span>
-                        <span className="sm:hidden">Zoom</span>
+                      <TabsTrigger value="zoom" className="flex items-center gap-2 hover-glow transition-all duration-300 data-[state=active]:shadow-glow hover:text-blue-400">
+                        <Video className="w-4 h-4" />
+                        Zoom
                       </TabsTrigger>
-                      <TabsTrigger value="paypal" className="flex items-center gap-1 sm:gap-2 hover-glow transition-all duration-300 data-[state=active]:shadow-glow hover:text-blue-400 text-xs sm:text-sm px-2 sm:px-3 py-2">
-                        <CreditCard className="w-3 h-3 sm:w-4 sm:h-4" />
-                        <span className="hidden sm:inline">PayPal</span>
-                        <span className="sm:hidden">Pay</span>
+                      <TabsTrigger value="paypal" className="flex items-center gap-2 hover-glow transition-all duration-300 data-[state=active]:shadow-glow hover:text-blue-400">
+                        <CreditCard className="w-4 h-4" />
+                        PayPal
                       </TabsTrigger>
                     </TabsList>
-                    <TabsList className="grid w-full grid-cols-3 gap-1 sm:gap-2">
-                      <TabsTrigger value="appstore" className="flex items-center gap-1 sm:gap-2 hover-glow transition-all duration-300 data-[state=active]:shadow-glow text-xs sm:text-sm px-2 sm:px-3 py-2">
-                        <Smartphone className="w-3 h-3 sm:w-4 sm:h-4" />
-                        <span className="hidden sm:inline">App Store</span>
-                        <span className="sm:hidden">App</span>
+                    <TabsList className="grid w-full grid-cols-3">
+                      <TabsTrigger value="appstore" className="flex items-center gap-2 hover-glow transition-all duration-300 data-[state=active]:shadow-glow">
+                        <Smartphone className="w-4 h-4" />
+                        App Store
                       </TabsTrigger>
-                      <TabsTrigger value="tiktok" className="flex items-center gap-1 sm:gap-2 hover-glow transition-all duration-300 data-[state=active]:shadow-glow hover:text-purple-400 text-xs sm:text-sm px-2 sm:px-3 py-2">
-                        <Music className="w-3 h-3 sm:w-4 sm:h-4" />
-                        <span className="hidden sm:inline">TikTok</span>
-                        <span className="sm:hidden">TT</span>
+                      <TabsTrigger value="tiktok" className="flex items-center gap-2 hover-glow transition-all duration-300 data-[state=active]:shadow-glow hover:text-purple-400">
+                        <Music className="w-4 h-4" />
+                        TikTok
                       </TabsTrigger>
-                      <TabsTrigger value="discord" className="flex items-center gap-1 sm:gap-2 hover-glow transition-all duration-300 data-[state=active]:shadow-glow hover:text-purple-400 text-xs sm:text-sm px-2 sm:px-3 py-2">
-                        <MessageCircle className="w-3 h-3 sm:w-4 sm:h-4" />
-                        <span className="hidden sm:inline">Discord</span>
-                        <span className="sm:hidden">DC</span>
+                      <TabsTrigger value="discord" className="flex items-center gap-2 hover-glow transition-all duration-300 data-[state=active]:shadow-glow hover:text-purple-400">
+                        <MessageCircle className="w-4 h-4" />
+                        Discord
                       </TabsTrigger>
                     </TabsList>
-                    <TabsList className="grid w-full grid-cols-3 gap-1 sm:gap-2">
-                      <TabsTrigger value="snapchat" className="flex items-center gap-1 sm:gap-2 hover-glow transition-all duration-300 data-[state=active]:shadow-glow hover:text-yellow-400 text-xs sm:text-sm px-2 sm:px-3 py-2">
-                        <Camera className="w-3 h-3 sm:w-4 sm:h-4" />
-                        <span className="hidden sm:inline">Snapchat</span>
-                        <span className="sm:hidden">SC</span>
+                    <TabsList className="grid w-full grid-cols-3">
+                      <TabsTrigger value="snapchat" className="flex items-center gap-2 hover-glow transition-all duration-300 data-[state=active]:shadow-glow hover:text-yellow-400">
+                        <Camera className="w-4 h-4" />
+                        Snapchat
                       </TabsTrigger>
-                      <TabsTrigger value="googlebusiness" className="flex items-center gap-1 sm:gap-2 hover-glow transition-all duration-300 data-[state=active]:shadow-glow hover:text-green-400 text-xs sm:text-sm px-2 sm:px-3 py-2">
-                        <MapPin className="w-3 h-3 sm:w-4 sm:h-4" />
-                        <span className="hidden sm:inline">Google Business</span>
-                        <span className="sm:hidden">GB</span>
+                      <TabsTrigger value="googlebusiness" className="flex items-center gap-2 hover-glow transition-all duration-300 data-[state=active]:shadow-glow hover:text-green-400">
+                        <MapPin className="w-4 h-4" />
+                        Google Business
                       </TabsTrigger>
-                      <TabsTrigger value="yelp" className="flex items-center gap-1 sm:gap-2 hover-glow transition-all duration-300 data-[state=active]:shadow-glow hover:text-red-400 text-xs sm:text-sm px-2 sm:px-3 py-2">
-                        <Star className="w-3 h-3 sm:w-4 sm:h-4" />
-                        <span className="hidden sm:inline">Yelp Review</span>
-                        <span className="sm:hidden">Yelp</span>
+                      <TabsTrigger value="yelp" className="flex items-center gap-2 hover-glow transition-all duration-300 data-[state=active]:shadow-glow hover:text-red-400">
+                        <Star className="w-4 h-4" />
+                        Yelp Review
                       </TabsTrigger>
                     </TabsList>
-                    <TabsList className="grid w-full grid-cols-2 gap-1 sm:gap-2">
-                      <TabsTrigger value="coupon" className="flex items-center gap-1 sm:gap-2 hover-glow transition-all duration-300 data-[state=active]:shadow-glow hover:text-green-400 text-xs sm:text-sm px-2 sm:px-3 py-2">
-                        <Gift className="w-3 h-3 sm:w-4 sm:h-4" />
-                        <span className="hidden sm:inline">Coupon</span>
-                        <span className="sm:hidden">Code</span>
+                    <TabsList className="grid w-full grid-cols-3">
+                      <TabsTrigger value="coupon" className="flex items-center gap-2 hover-glow transition-all duration-300 data-[state=active]:shadow-glow hover:text-green-400">
+                        <Gift className="w-4 h-4" />
+                        Coupon
                       </TabsTrigger>
 
-                      <TabsTrigger value="ethereum" className="flex items-center gap-1 sm:gap-2 hover-glow transition-all duration-300 data-[state=active]:shadow-glow hover:text-yellow-400 text-xs sm:text-sm px-2 sm:px-3 py-2">
-                        <Bitcoin className="w-3 h-3 sm:w-4 sm:h-4" />
-                        <span className="hidden sm:inline">Ethereum</span>
-                        <span className="sm:hidden">ETH</span>
+                      <TabsTrigger value="ethereum" className="flex items-center gap-2 hover-glow transition-all duration-300 data-[state=active]:shadow-glow hover:text-yellow-400">
+                        <Bitcoin className="w-4 h-4" />
+                        Ethereum
                       </TabsTrigger>
                     </TabsList>
                   </CollapsibleContent>
@@ -2084,30 +2055,30 @@ export function QRGenerator({ exampleToLoad }: QRGeneratorProps) {
         </Card>
 
         <Card>
-          <CardContent className="p-4 sm:p-6">
+          <CardContent className="p-6">
             <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
               <Palette className="w-5 h-5" />
               Advanced Styling
             </h3>
             
             <Tabs value={activeTab} onValueChange={setActiveTab}>
-              <div className="space-y-4 sm:space-y-3">
+              <div className="space-y-3">
                 {/* First Row: Basic, Gradients, Logo */}
-                <TabsList className="grid w-full grid-cols-3 gap-1 sm:gap-2">
-                  <TabsTrigger value="basic" className="text-xs sm:text-sm px-2 sm:px-3 py-2">Basic</TabsTrigger>
-                  <TabsTrigger value="gradients" className="text-xs sm:text-sm px-2 sm:px-3 py-2">Gradients</TabsTrigger>
-                  <TabsTrigger value="logo" className="text-xs sm:text-sm px-2 sm:px-3 py-2">Logo</TabsTrigger>
+                <TabsList className="grid w-full grid-cols-3">
+                  <TabsTrigger value="basic">Basic</TabsTrigger>
+                  <TabsTrigger value="gradients">Gradients</TabsTrigger>
+                  <TabsTrigger value="logo">Logo</TabsTrigger>
                 </TabsList>
                 
                 {/* Second Row: Effects, Templates */}
-                <TabsList className="grid w-full grid-cols-2 gap-1 sm:gap-2">
-                  <TabsTrigger value="effects" className="text-xs sm:text-sm px-2 sm:px-3 py-2">Effects</TabsTrigger>
-                  <TabsTrigger value="templates" className="text-xs sm:text-sm px-2 sm:px-3 py-2">Templates</TabsTrigger>
+                <TabsList className="grid w-full grid-cols-2">
+                  <TabsTrigger value="effects">Effects</TabsTrigger>
+                  <TabsTrigger value="templates">Templates</TabsTrigger>
                 </TabsList>
               </div>
 
               <TabsContent value="basic" className="space-y-6 mt-6">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-4">
+                <div className="grid grid-cols-2 gap-4">
                   <ColorPicker
                     color={qrStyle.dotsColor}
                     onChange={(color) => setQrStyle(prev => ({ ...prev, dotsColor: color }))}
@@ -2120,7 +2091,7 @@ export function QRGenerator({ exampleToLoad }: QRGeneratorProps) {
                   />
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-4">
+                <div className="grid grid-cols-2 gap-4">
                   <ColorPicker
                     color={qrStyle.cornersSquareColor}
                     onChange={(color) => setQrStyle(prev => ({ ...prev, cornersSquareColor: color }))}
@@ -2133,14 +2104,14 @@ export function QRGenerator({ exampleToLoad }: QRGeneratorProps) {
                   />
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-4">
-                  <div className="space-y-2">
-                    <Label className="text-sm font-medium block mb-2">Dot Style</Label>
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <Label>Dot Style</Label>
                     <Select
                       value={qrStyle.dotsType}
                       onValueChange={(value) => setQrStyle(prev => ({ ...prev, dotsType: value as any }))}
                     >
-                      <SelectTrigger className="mt-0">
+                      <SelectTrigger className="mt-2">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -2153,13 +2124,13 @@ export function QRGenerator({ exampleToLoad }: QRGeneratorProps) {
                       </SelectContent>
                     </Select>
                   </div>
-                  <div className="space-y-2">
-                    <Label className="text-sm font-medium block mb-2">Corner Style</Label>
+                  <div>
+                    <Label>Corner Style</Label>
                     <Select
                       value={qrStyle.cornersSquareType}
                       onValueChange={(value) => setQrStyle(prev => ({ ...prev, cornersSquareType: value as any }))}
                     >
-                      <SelectTrigger className="mt-0">
+                      <SelectTrigger className="mt-2">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -2173,232 +2144,228 @@ export function QRGenerator({ exampleToLoad }: QRGeneratorProps) {
               </TabsContent>
 
               <TabsContent value="gradients" className="space-y-6 mt-6">
-                <div className="space-y-6">
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between">
-                      <Label className="text-sm font-medium">Dots Gradient</Label>
-                      {qrStyle.dotsGradient ? (
-                        <Button variant="outline" size="sm" onClick={() => removeGradient("dots")}>
-                          Remove
-                        </Button>
-                      ) : (
-                        <Button variant="outline" size="sm" onClick={() => createGradient("dots")}>
-                          <Zap className="w-4 h-4 mr-2" />
-                          Add Gradient
-                        </Button>
-                      )}
-                    </div>
-                    
-                    {qrStyle.dotsGradient && (
-                      <div className="space-y-4 p-4 border border-border rounded-lg">
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                          <ColorPicker
-                            color={qrStyle.dotsGradient.colorStops[0].color}
-                            onChange={(color) => setQrStyle(prev => ({
-                              ...prev,
-                              dotsGradient: prev.dotsGradient ? {
-                                ...prev.dotsGradient,
-                                colorStops: [
-                                  { ...prev.dotsGradient.colorStops[0], color },
-                                  prev.dotsGradient.colorStops[1]
-                                ]
-                              } : undefined
-                            }))}
-                            label="Start Color"
-                          />
-                          <ColorPicker
-                            color={qrStyle.dotsGradient.colorStops[1].color}
-                            onChange={(color) => setQrStyle(prev => ({
-                              ...prev,
-                              dotsGradient: prev.dotsGradient ? {
-                                ...prev.dotsGradient,
-                                colorStops: [
-                                  prev.dotsGradient.colorStops[0],
-                                  { ...prev.dotsGradient.colorStops[1], color }
-                                ]
-                              } : undefined
-                            }))}
-                            label="End Color"
-                          />
-                        </div>
-                        <div className="space-y-3">
-                          <Label className="text-sm font-medium">Rotation: {qrStyle.dotsGradient.rotation}°</Label>
-                          <input
-                            type="range"
-                            min="0"
-                            max="360"
-                            value={qrStyle.dotsGradient.rotation}
-                            onChange={(e) => setQrStyle(prev => ({
-                              ...prev,
-                              dotsGradient: prev.dotsGradient ? {
-                                ...prev.dotsGradient,
-                                rotation: parseInt(e.target.value)
-                              } : undefined
-                            }))}
-                            className="w-full h-2 bg-muted rounded-lg appearance-none cursor-pointer slider-thumb"
-                          />
-                        </div>
-                      </div>
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <Label className="text-sm font-medium">Dots Gradient</Label>
+                    {qrStyle.dotsGradient ? (
+                      <Button variant="outline" size="sm" onClick={() => removeGradient("dots")}>
+                        Remove
+                      </Button>
+                    ) : (
+                      <Button variant="outline" size="sm" onClick={() => createGradient("dots")}>
+                        <Zap className="w-4 h-4 mr-2" />
+                        Add Gradient
+                      </Button>
                     )}
                   </div>
+                  
+                  {qrStyle.dotsGradient && (
+                    <div className="space-y-3 p-4 border border-border rounded-lg">
+                      <div className="grid grid-cols-2 gap-3">
+                        <ColorPicker
+                          color={qrStyle.dotsGradient.colorStops[0].color}
+                          onChange={(color) => setQrStyle(prev => ({
+                            ...prev,
+                            dotsGradient: prev.dotsGradient ? {
+                              ...prev.dotsGradient,
+                              colorStops: [
+                                { ...prev.dotsGradient.colorStops[0], color },
+                                prev.dotsGradient.colorStops[1]
+                              ]
+                            } : undefined
+                          }))}
+                          label="Start Color"
+                        />
+                        <ColorPicker
+                          color={qrStyle.dotsGradient.colorStops[1].color}
+                          onChange={(color) => setQrStyle(prev => ({
+                            ...prev,
+                            dotsGradient: prev.dotsGradient ? {
+                              ...prev.dotsGradient,
+                              colorStops: [
+                                prev.dotsGradient.colorStops[0],
+                                { ...prev.dotsGradient.colorStops[1], color }
+                              ]
+                            } : undefined
+                          }))}
+                          label="End Color"
+                        />
+                      </div>
+                      <div>
+                        <Label className="text-sm">Rotation: {qrStyle.dotsGradient.rotation}°</Label>
+                        <input
+                          type="range"
+                          min="0"
+                          max="360"
+                          value={qrStyle.dotsGradient.rotation}
+                          onChange={(e) => setQrStyle(prev => ({
+                            ...prev,
+                            dotsGradient: prev.dotsGradient ? {
+                              ...prev.dotsGradient,
+                              rotation: parseInt(e.target.value)
+                            } : undefined
+                          }))}
+                          className="w-full mt-2"
+                        />
+                      </div>
+                    </div>
+                  )}
+                </div>
 
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between">
-                      <Label className="text-sm font-medium">Background Gradient</Label>
-                      {qrStyle.backgroundGradient ? (
-                        <Button variant="outline" size="sm" onClick={() => removeGradient("background")}>
-                          Remove
-                        </Button>
-                      ) : (
-                        <Button variant="outline" size="sm" onClick={() => createGradient("background")}>
-                          <Sparkles className="w-4 h-4 mr-2" />
-                          Add Gradient
-                        </Button>
-                      )}
-                    </div>
-                    
-                    {qrStyle.backgroundGradient && (
-                      <div className="space-y-4 p-4 border border-border rounded-lg">
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                          <ColorPicker
-                            color={qrStyle.backgroundGradient.colorStops[0].color}
-                            onChange={(color) => setQrStyle(prev => ({
-                              ...prev,
-                              backgroundGradient: prev.backgroundGradient ? {
-                                ...prev.backgroundGradient,
-                                colorStops: [
-                                  { ...prev.backgroundGradient.colorStops[0], color },
-                                  prev.backgroundGradient.colorStops[1]
-                                ]
-                              } : undefined
-                            }))}
-                            label="Start Color"
-                          />
-                          <ColorPicker
-                            color={qrStyle.backgroundGradient.colorStops[1].color}
-                            onChange={(color) => setQrStyle(prev => ({
-                              ...prev,
-                              backgroundGradient: prev.backgroundGradient ? {
-                                ...prev.backgroundGradient,
-                                colorStops: [
-                                  prev.backgroundGradient.colorStops[0],
-                                  { ...prev.backgroundGradient.colorStops[1], color }
-                                ]
-                              } : undefined
-                            }))}
-                            label="End Color"
-                          />
-                        </div>
-                        <div className="space-y-3">
-                          <Label className="text-sm font-medium">Rotation: {qrStyle.backgroundGradient.rotation}°</Label>
-                          <input
-                            type="range"
-                            min="0"
-                            max="360"
-                            value={qrStyle.backgroundGradient.rotation}
-                            onChange={(e) => setQrStyle(prev => ({
-                              ...prev,
-                              backgroundGradient: prev.backgroundGradient ? {
-                                ...prev.backgroundGradient,
-                                rotation: parseInt(e.target.value)
-                              } : undefined
-                            }))}
-                            className="w-full h-2 bg-muted rounded-lg appearance-none cursor-pointer slider-thumb"
-                          />
-                        </div>
-                      </div>
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <Label className="text-sm font-medium">Background Gradient</Label>
+                    {qrStyle.backgroundGradient ? (
+                      <Button variant="outline" size="sm" onClick={() => removeGradient("background")}>
+                        Remove
+                      </Button>
+                    ) : (
+                      <Button variant="outline" size="sm" onClick={() => createGradient("background")}>
+                        <Sparkles className="w-4 h-4 mr-2" />
+                        Add Gradient
+                      </Button>
                     )}
                   </div>
+                  
+                  {qrStyle.backgroundGradient && (
+                    <div className="space-y-3 p-4 border border-border rounded-lg">
+                      <div className="grid grid-cols-2 gap-3">
+                        <ColorPicker
+                          color={qrStyle.backgroundGradient.colorStops[0].color}
+                          onChange={(color) => setQrStyle(prev => ({
+                            ...prev,
+                            backgroundGradient: prev.backgroundGradient ? {
+                              ...prev.backgroundGradient,
+                              colorStops: [
+                                { ...prev.backgroundGradient.colorStops[0], color },
+                                prev.backgroundGradient.colorStops[1]
+                              ]
+                            } : undefined
+                          }))}
+                          label="Start Color"
+                        />
+                        <ColorPicker
+                          color={qrStyle.backgroundGradient.colorStops[1].color}
+                          onChange={(color) => setQrStyle(prev => ({
+                            ...prev,
+                            backgroundGradient: prev.backgroundGradient ? {
+                              ...prev.backgroundGradient,
+                              colorStops: [
+                                prev.backgroundGradient.colorStops[0],
+                                { ...prev.backgroundGradient.colorStops[1], color }
+                              ]
+                            } : undefined
+                          }))}
+                          label="End Color"
+                        />
+                      </div>
+                      <div>
+                        <Label className="text-sm">Rotation: {qrStyle.backgroundGradient.rotation}°</Label>
+                        <input
+                          type="range"
+                          min="0"
+                          max="360"
+                          value={qrStyle.backgroundGradient.rotation}
+                          onChange={(e) => setQrStyle(prev => ({
+                            ...prev,
+                            backgroundGradient: prev.backgroundGradient ? {
+                              ...prev.backgroundGradient,
+                              rotation: parseInt(e.target.value)
+                            } : undefined
+                          }))}
+                          className="w-full mt-2"
+                        />
+                      </div>
+                    </div>
+                  )}
                 </div>
               </TabsContent>
 
               <TabsContent value="logo" className="space-y-6 mt-6">
-                <div className="space-y-6">
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between">
-                      <Label className="text-sm font-medium">Logo Upload</Label>
-                      {qrStyle.logo && (
-                        <Button variant="outline" size="sm" onClick={removeLogo}>
-                          Remove Logo
-                        </Button>
-                      )}
-                    </div>
-                    
-                    {!qrStyle.logo && (
-                      <div className="border-2 border-dashed border-border rounded-lg p-8 text-center">
-                        <Upload className="w-8 h-8 mx-auto mb-4 text-muted-foreground" />
-                        <Label htmlFor="logo-upload" className="cursor-pointer">
-                          <span className="text-sm text-muted-foreground">
-                            Click to upload logo image (PNG, JPG, SVG)
-                          </span>
-                          <input
-                            id="logo-upload"
-                            type="file"
-                            accept="image/*"
-                            onChange={handleLogoUpload}
-                            className="hidden"
-                          />
-                        </Label>
-                      </div>
-                    )}
-                    
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <Label className="text-sm font-medium">Logo Upload</Label>
                     {qrStyle.logo && (
-                      <div className="space-y-4 p-4 border border-border rounded-lg">
-                        <div className="flex items-center gap-4">
-                          <img 
-                            src={qrStyle.logo.data} 
-                            alt="Logo preview" 
-                            className="w-12 h-12 object-contain border border-border rounded"
-                          />
-                          <div className="flex-1">
-                            <p className="text-sm font-medium">Logo loaded</p>
-                            <p className="text-xs text-muted-foreground">
-                              Size: {qrStyle.logo.width}x{qrStyle.logo.height}px
-                            </p>
-                          </div>
-                        </div>
-                        
-                        <div className="space-y-4">
-                          <div className="space-y-3">
-                            <Label className="text-sm font-medium">Logo Size: {qrStyle.logo.width}px</Label>
-                            <input
-                              type="range"
-                              min="20"
-                              max="100"
-                              value={qrStyle.logo.width}
-                              onChange={(e) => setQrStyle(prev => ({
-                                ...prev,
-                                logo: prev.logo ? {
-                                  ...prev.logo,
-                                  width: parseInt(e.target.value),
-                                  height: parseInt(e.target.value)
-                                } : undefined
-                              }))}
-                              className="w-full h-2 bg-muted rounded-lg appearance-none cursor-pointer slider-thumb"
-                            />
-                          </div>
-                          
-                          <div className="space-y-3">
-                            <Label className="text-sm font-medium">Logo Margin: {qrStyle.logo.margin}px</Label>
-                            <input
-                              type="range"
-                              min="0"
-                              max="30"
-                              value={qrStyle.logo.margin}
-                              onChange={(e) => setQrStyle(prev => ({
-                                ...prev,
-                                logo: prev.logo ? {
-                                  ...prev.logo,
-                                  margin: parseInt(e.target.value)
-                                } : undefined
-                              }))}
-                              className="w-full h-2 bg-muted rounded-lg appearance-none cursor-pointer slider-thumb"
-                            />
-                          </div>
-                        </div>
-                      </div>
+                      <Button variant="outline" size="sm" onClick={removeLogo}>
+                        Remove Logo
+                      </Button>
                     )}
                   </div>
+                  
+                  {!qrStyle.logo && (
+                    <div className="border-2 border-dashed border-border rounded-lg p-8 text-center">
+                      <Upload className="w-8 h-8 mx-auto mb-4 text-muted-foreground" />
+                      <Label htmlFor="logo-upload" className="cursor-pointer">
+                        <span className="text-sm text-muted-foreground">
+                          Click to upload logo image (PNG, JPG, SVG)
+                        </span>
+                        <input
+                          id="logo-upload"
+                          type="file"
+                          accept="image/*"
+                          onChange={handleLogoUpload}
+                          className="hidden"
+                        />
+                      </Label>
+                    </div>
+                  )}
+                  
+                  {qrStyle.logo && (
+                    <div className="space-y-4 p-4 border border-border rounded-lg">
+                      <div className="flex items-center gap-4">
+                        <img 
+                          src={qrStyle.logo.data} 
+                          alt="Logo preview" 
+                          className="w-12 h-12 object-contain border border-border rounded"
+                        />
+                        <div className="flex-1">
+                          <p className="text-sm font-medium">Logo loaded</p>
+                          <p className="text-xs text-muted-foreground">
+                            Size: {qrStyle.logo.width}x{qrStyle.logo.height}px
+                          </p>
+                        </div>
+                      </div>
+                      
+                      <div className="space-y-3">
+                        <div>
+                          <Label className="text-sm">Logo Size: {qrStyle.logo.width}px</Label>
+                          <input
+                            type="range"
+                            min="20"
+                            max="100"
+                            value={qrStyle.logo.width}
+                            onChange={(e) => setQrStyle(prev => ({
+                              ...prev,
+                              logo: prev.logo ? {
+                                ...prev.logo,
+                                width: parseInt(e.target.value),
+                                height: parseInt(e.target.value)
+                              } : undefined
+                            }))}
+                            className="w-full mt-2"
+                          />
+                        </div>
+                        
+                        <div>
+                          <Label className="text-sm">Logo Margin: {qrStyle.logo.margin}px</Label>
+                          <input
+                            type="range"
+                            min="0"
+                            max="30"
+                            value={qrStyle.logo.margin}
+                            onChange={(e) => setQrStyle(prev => ({
+                              ...prev,
+                              logo: prev.logo ? {
+                                ...prev.logo,
+                                margin: parseInt(e.target.value)
+                              } : undefined
+                            }))}
+                            className="w-full mt-2"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  )}
                 </div>
               </TabsContent>
 
@@ -2417,8 +2384,8 @@ export function QRGenerator({ exampleToLoad }: QRGeneratorProps) {
                   </p>
                 </div>
                 
-                <div className="space-y-6">
-                  <div className="space-y-3">
+                <div className="space-y-4">
+                  <div>
                     <Label className="text-sm font-medium flex items-center gap-2">
                       <Square className="w-4 h-4" />
                       Border Radius: {qrStyle.borderRadius}px
@@ -2432,11 +2399,11 @@ export function QRGenerator({ exampleToLoad }: QRGeneratorProps) {
                         ...prev,
                         borderRadius: parseInt(e.target.value)
                       }))}
-                      className="w-full h-2 bg-muted rounded-lg appearance-none cursor-pointer slider-thumb"
+                      className="w-full mt-2 h-2 bg-muted rounded-lg appearance-none cursor-pointer slider-thumb"
                     />
                   </div>
                   
-                  <div className="space-y-3">
+                  <div>
                     <Label className="text-sm font-medium flex items-center gap-2">
                       <Square className="w-4 h-4" />
                       Border Width: {qrStyle.borderWidth}px
@@ -2450,18 +2417,16 @@ export function QRGenerator({ exampleToLoad }: QRGeneratorProps) {
                         ...prev,
                         borderWidth: parseInt(e.target.value)
                       }))}
-                      className="w-full h-2 bg-muted rounded-lg appearance-none cursor-pointer slider-thumb"
+                      className="w-full mt-2 h-2 bg-muted rounded-lg appearance-none cursor-pointer slider-thumb"
                     />
                   </div>
                   
                   {qrStyle.borderWidth > 0 && (
-                    <div className="space-y-3">
-                      <ColorPicker
-                        color={qrStyle.borderColor}
-                        onChange={(color) => setQrStyle(prev => ({ ...prev, borderColor: color }))}
-                        label="Border Color"
-                      />
-                    </div>
+                    <ColorPicker
+                      color={qrStyle.borderColor}
+                      onChange={(color) => setQrStyle(prev => ({ ...prev, borderColor: color }))}
+                      label="Border Color"
+                    />
                   )}
                   
                   <div className="flex items-center space-x-3 p-3 border border-border rounded-lg hover:border-primary/50 transition-colors">
@@ -2482,16 +2447,14 @@ export function QRGenerator({ exampleToLoad }: QRGeneratorProps) {
                   </div>
                   
                   {qrStyle.shadowEnabled && (
-                    <div className="space-y-4 p-4 border border-border rounded-lg">
-                      <div className="space-y-3">
-                        <ColorPicker
-                          color={qrStyle.shadowColor}
-                          onChange={(color) => setQrStyle(prev => ({ ...prev, shadowColor: color }))}
-                          label="Shadow Color"
-                        />
-                      </div>
+                    <div className="space-y-3 p-4 border border-border rounded-lg">
+                      <ColorPicker
+                        color={qrStyle.shadowColor}
+                        onChange={(color) => setQrStyle(prev => ({ ...prev, shadowColor: color }))}
+                        label="Shadow Color"
+                      />
                       
-                      <div className="space-y-3">
+                      <div>
                         <Label className="text-sm font-medium flex items-center gap-2">
                           <Sparkles className="w-4 h-4" />
                           Shadow Blur: {qrStyle.shadowBlur}px
@@ -2505,12 +2468,12 @@ export function QRGenerator({ exampleToLoad }: QRGeneratorProps) {
                             ...prev,
                             shadowBlur: parseInt(e.target.value)
                           }))}
-                          className="w-full h-2 bg-muted rounded-lg appearance-none cursor-pointer slider-thumb"
+                          className="w-full mt-2 h-2 bg-muted rounded-lg appearance-none cursor-pointer slider-thumb"
                         />
                       </div>
                       
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div className="space-y-3">
+                      <div className="grid grid-cols-2 gap-3">
+                        <div>
                           <Label className="text-sm font-medium">Shadow X: {qrStyle.shadowOffsetX}px</Label>
                           <input
                             type="range"
@@ -2521,11 +2484,11 @@ export function QRGenerator({ exampleToLoad }: QRGeneratorProps) {
                               ...prev,
                               shadowOffsetX: parseInt(e.target.value)
                             }))}
-                            className="w-full h-2 bg-muted rounded-lg appearance-none cursor-pointer slider-thumb"
+                            className="w-full mt-2 h-2 bg-muted rounded-lg appearance-none cursor-pointer slider-thumb"
                           />
                         </div>
                         
-                        <div className="space-y-3">
+                        <div>
                           <Label className="text-sm font-medium">Shadow Y: {qrStyle.shadowOffsetY}px</Label>
                           <input
                             type="range"
@@ -2536,7 +2499,7 @@ export function QRGenerator({ exampleToLoad }: QRGeneratorProps) {
                               ...prev,
                               shadowOffsetY: parseInt(e.target.value)
                             }))}
-                            className="w-full h-2 bg-muted rounded-lg appearance-none cursor-pointer slider-thumb"
+                            className="w-full mt-2 h-2 bg-muted rounded-lg appearance-none cursor-pointer slider-thumb"
                           />
                         </div>
                       </div>
@@ -2586,6 +2549,11 @@ export function QRGenerator({ exampleToLoad }: QRGeneratorProps) {
                   currentData={qrData}
                 />
               </TabsContent>
+
+
+
+              
+
             </Tabs>
           </CardContent>
         </Card>
